@@ -51,7 +51,7 @@ import Wildfire_models as wm
 # =============================================================================
 
 # --- Rutas (BASE_DIR viene del .env) ---
-DATA_DIR = wc.ruta_proyecto("Mobile-UNet/Mobile-UNet_27", "data")   # debe ser el OUTPUT_DIR del generador
+DATA_DIR = wc.ruta_proyecto("Mobile-UNet/Mobile-UNet_1", "data")   # debe ser el OUTPUT_DIR del generador
 IMAGES_SUBDIR = "Images"
 MASKS_SUBDIR = "SegmentationClass"
 TRAIN_LIST = "train.txt"
@@ -63,7 +63,7 @@ PESOS_INICIALES = None       # ruta a .pth para afinar (sin reanudar optimizador
 
 # --- Entrada y salida del modelo ---
 BANDAS_MODELO = ("B04", "B03", "B02", "B08")   # R, G, B, NIR. Con SWIR en el dataset: + ("B11", "B12")
-INDICES = ("NDVI", "BAI")                      # canales extra; opciones en wc.INDICES_DISPONIBLES
+INDICES = ""#("NDVI", "BAI")                      # canales extra; opciones en wc.INDICES_DISPONIBLES
                                                # (NBR, NBR2, NDMI requieren B11/B12 -> no los da la cámara RGB+IR)
 IN_CHANNELS = len(BANDAS_MODELO) + len(INDICES)
 OUT_CHANNELS = 2                               # 0 = no quemado, 1 = quemado
@@ -74,7 +74,7 @@ BASE_CHANNELS = 64           # canales del primer nivel (x2, x4, x8, x16 en los 
 EXPAND_RATIO = 6
 
 # --- Cuantización (punto fijo Qm.n; int_bits = BITS - FRAC - signo) ---
-QUANT_ACTIVA = True
+QUANT_ACTIVA = False
 QUANT_BITS = 16
 QUANT_REDONDEO = "half_up"   # "half_up" (floor(x+0.5), típico en HDL) | "nearest_even"
 Q_ENTRADA_FRAC = 12          # Q3.12  con signo   [-8, 8)
@@ -84,18 +84,18 @@ Q_LINEAL_FRAC = 11           # Q4.11  con signo   [-16, 16)  proyección, residu
 Q_BIAS_FRAC = 11             # Q4.11  con signo
 
 # --- Optimización ---
-EPOCHS = 1000
+EPOCHS = 1200
 BATCH_SIZE = 8
 LR = 1e-3
 WEIGHT_DECAY = 1e-4
 WARMUP_EPOCHS = 3
 GRAD_CLIP = 5.0              # 0 = sin recorte
-PATIENCE = 100               # épocas sin mejora antes de parar (0 = desactivado)
+PATIENCE = 0              # épocas sin mejora antes de parar (0 = desactivado)
 SEED = 42
-GPU = "auto"                 # "auto" | "true" | "false"
+GPU = "true"                 # "auto" | "true" | "false"
 WORKERS = 4
 CACHE = False                # cargar todo el dataset en RAM
-PRINT_FREQ = 10              # cada cuántos batches actualizar la línea de progreso
+PRINT_FREQ = 100              # cada cuántos batches actualizar la línea de progreso
 
 # --- Pérdida y normalización ---
 LOSS = "ce_dice"             # "ce" | "ce_dice"

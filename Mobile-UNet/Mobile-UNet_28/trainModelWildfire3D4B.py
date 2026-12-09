@@ -62,7 +62,7 @@ import Wildfire_models as wm
 # =============================================================================
 
 # --- Rutas (BASE_DIR viene del .env) ---
-DATA_DIR = wc.ruta_proyecto("Mobile-UNet/Mobile-UNet_28", "data")   # OUTPUT_DIR del generador
+DATA_DIR = wc.ruta_proyecto("Mobile-UNet/Mobile-UNet_27", "data")   # OUTPUT_DIR del generador
 IMAGES_SUBDIR = "Images"
 MASKS_SUBDIR = "SegmentationClass"
 TRAIN_LIST = "train.txt"
@@ -79,20 +79,20 @@ OUT_CHANNELS = 2                               # 0 = no quemado, 1 = quemado
 IMAGE_SIZE = 128                               # recorte de entrada (no se reescala)
 
 # --- Arquitectura (igual que Wildfire_models_base.py) ---
-BASE_CHANNELS = 16           # num = 32 en la base (antes 64 aquí)
+BASE_CHANNELS = 64           # num = 32 en la base (antes 64 aquí)
 EXPAND_RATIO = 6
 
 # --- Cuantización ---
-QUANT = "base16"             # base8 (idéntica a la base) | base16 (mismos puntos, 16 bits) | completa16 | ninguna
+QUANT = "ninguna"             # base8 (idéntica a la base) | base16 (mismos puntos, 16 bits) | completa16 | ninguna
 REDONDEO = None              # None = el del preset | "half_up" | "nearest_even"
 
 # --- Entrenamiento ---
-EPOCHS = 100
+EPOCHS = 1200
 BATCH_SIZE = 8
-PATIENCE = 100                # épocas sin mejora antes de parar (0 = desactivado)
+PATIENCE = 0                # épocas sin mejora antes de parar (0 = desactivado)
 REINICIAR_PACIENCIA_AL_BAJAR_LR = True
 SEED = 42
-GPU = "auto"                 # "auto" | "true" | "false"
+GPU = "true"                 # "auto" | "true" | "false"
 WORKERS = 4
 CACHE = False                # cargar todo el dataset en RAM
 PRINT_FREQ = 10

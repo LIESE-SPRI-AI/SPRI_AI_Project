@@ -45,19 +45,19 @@ import wildfire_common as wc
 # --- Rutas (BASE_DIR viene del .env) ---
 DIR_BURNED = Path(wc.ruta_proyecto("Inferencias", "Burned"))
 SUFIJO_BURNED = "_Burned"                 # <nombrebase>_Burned.tif/.tiff (no distingue mayúsculas)
-DIR_INFERENCIAS_A = Path(wc.ruta_proyecto("Inferencias", "Output_Inferencias_Mobile-UNet", "Output_MbUN_27"))
-DIR_INFERENCIAS_B = Path(wc.ruta_proyecto("Inferencias", "Output_Inferencias_Mobile-UNet", "Output_MbUN_27"))
-DIR_SALIDA = Path(wc.ruta_proyecto("Inferencias", "Resultados_MbUN_23_vs_27"))
+DIR_INFERENCIAS_A = Path(wc.ruta_proyecto("Inferencias", "Output_Inferencias_Mobile-UNet", "Output_MbUN_23"))
+DIR_INFERENCIAS_B = Path(wc.ruta_proyecto("Inferencias", "Output_Inferencias_Mobile-UNet", "Output_MbUN_28"))
+DIR_SALIDA = Path(wc.ruta_proyecto("Inferencias", "Resultados_MbUN_23_vs_28_261126"))
 
 # --- Qué archivo de cada carpeta usar ---
 # nombremodelo del archivo <nombrebase>_<MODELO>.tif, p. ej. "20261109_153000_best".
 # None = el único .tif de la carpeta que empiece con <nombrebase>_ (si hay varios, se avisa y se omite).
-MODELO_A = None
-MODELO_B = None
+MODELO_A = "best"
+MODELO_B = "20261126_191416_adam_multistep_best"
 
 # --- Nombres para las figuras ---
 NOMBRE_MODELO_A = "MbUN 23 (8 bits, RGB+NIR)"
-NOMBRE_MODELO_B = "MbUN 27 (16 bits, +NDVI+BAI)"
+NOMBRE_MODELO_B = "MbUN 28 (16 bits, +NDVI+BAI)"
 
 # --- Referencia ESA: mismos umbrales que generate_wildfire_dataset.py (escala 0-1) ---
 UMBRAL_ROJO = 0.75                        # R >= 0.75 (antes 255 con ">" en 0-255: nunca se cumplía)

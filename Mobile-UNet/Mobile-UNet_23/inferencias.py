@@ -34,7 +34,7 @@ def obtener_imagenes(directorio: Path) -> list[Path]:
 
 def obtener_modelos(directorio: Path) -> list[Path]:
     """Devuelve todos los archivos que siguen el patrón model_*.pth."""
-    archivos = sorted(directorio.glob("model_*.pth"))
+    archivos = sorted(directorio.glob("*.pth"))
     if not archivos:
         print(f"[ADVERTENCIA] No se encontraron modelos 'model_*.pth' en: {directorio}")
     return archivos

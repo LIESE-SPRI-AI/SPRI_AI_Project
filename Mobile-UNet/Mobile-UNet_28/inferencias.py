@@ -29,7 +29,7 @@ DIR_IMAGENES = Path(wc.ruta_proyecto("Inferencias", "Input"))
 PATRON_IMAGENES = "*_Merged.tif"
 MODELOS = [                                   # patrones glob de checkpoints
     os.path.join(wc.DIR_CODIGO, "weights", "model_*.pth"),
-    os.path.join(wc.DIR_CODIGO, "runs", "*", "final.pth"),
+    os.path.join(wc.DIR_CODIGO, "runs", "*", "*.pth"),
 ]
 DIR_SALIDA = Path(wc.ruta_proyecto("Inferencias", "Output_Inferencias_Mobile-UNet", "Output_MbUN_28"))
 ORDEN_BANDAS_TIFF = ("B04", "B03", "B02", "B08")   # orden de bandas en los *_Merged.tif

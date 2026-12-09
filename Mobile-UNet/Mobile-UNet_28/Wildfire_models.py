@@ -34,9 +34,9 @@ import torch.nn.functional as F
 # =============================================================================
 # CONFIGURACIÓN
 # =============================================================================
-IN_CHANNELS = 6          # valor por defecto; el entrenamiento lo calcula: bandas + índices
+IN_CHANNELS = 4          # valor por defecto; el entrenamiento lo calcula: bandas + índices
 OUT_CHANNELS = 2         # 0 = no quemado, 1 = quemado
-BASE_CHANNELS = 32       # canales del primer nivel (num = 32 en Wildfire_models_base.py); luego x2, x4, x8, x16
+BASE_CHANNELS = 64       # canales del primer nivel (num = 32 en Wildfire_models_base.py); luego x2, x4, x8, x16
 EXPAND_RATIO = 6         # expansión de los bloques invertidos
 
 # --- Cuantización 16 bits "completa" (más puntos que la base) ---
