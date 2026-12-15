@@ -440,7 +440,7 @@ def main():
     print("="*60)
     
     # Crear directorio de pesos
-    weights_dir = os.path.join(script_dir, 'weights')
+    weights_dir = os.path.join(script_dir, 'weights141226')
     if not os.path.exists(weights_dir):
         os.makedirs(weights_dir)
     
@@ -461,7 +461,7 @@ def main():
             print(f"✓ {name}: {path}")
     
     train_dataset = SegmentationDataset(images_dir, masks_dir, train_list, args.image_size, augment=True)
-    val_dataset = SegmentationDataset(images_dir, masks_dir, val_list, args.image_size, augment=False)
+    val_dataset = SegmentationDataset(images_dir, masks_dir, val_list, args.image_size, augment=True)
     
     print(f"\nImágenes de entrenamiento: {len(train_dataset)}")
     print(f"Imágenes de validación: {len(val_dataset)}")
